@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>¡Magia potagia!</title>
+    <link rel="icon" type="image/png" href="potagia.png">
+    <link rel="stylesheet" href="styles.css">
+    <script src="magic.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>¡Magia potagia!</h1>
+      <section class="trick" aria-labelledby="trick-title">
+        <h2 id="trick-title">Make a rabbit appear</h2>
+        <div class="magic-stage" id="magic-stage" data-magic-stage>
+          <span class="rabbit" aria-hidden="true">🐇</span>
+          <span class="top-hat" aria-hidden="true">🎩</span>
+        </div>
+        <button class="wand-button" type="button" data-wand aria-controls="magic-stage" aria-pressed="false">
+          <span aria-hidden="true">🪄</span>
+          <span>Tap the wand</span>
+        </button>
+        <p class="magic-status" data-magic-status role="status">Ready for a little magic?</p>
+      </section>
+      <footer>
+        <p>Created by <a href="https://github.com/prowessive/potagia">Prowessive</a></p>
+      </footer>
+    </main>
+  </body>
+</html>

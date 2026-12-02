@@ -1,0 +1,120 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  min-height: 100vh;
+  margin: 0;
+  place-items: center;
+  padding: 2rem;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgb(255 0 153 / 35%), transparent 45%),
+    radial-gradient(ellipse at 80% 75%, rgb(0 229 255 / 30%), transparent 45%),
+    linear-gradient(135deg, #180b3a, #35106b 55%, #101b50);
+  color: #fff;
+  font-family: "Trebuchet MS", "Arial Rounded MT Bold", sans-serif;
+}
+
+main {
+  width: min(100%, 70rem);
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  background: linear-gradient(100deg, #fff36b 5%, #ff70c5 48%, #70f4ff 95%);
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0.2rem 0.8rem rgb(255 112 197 / 35%));
+  font-size: clamp(3rem, 12vw, 8rem);
+  font-weight: 900;
+  letter-spacing: 0.035em;
+  line-height: 1.1;
+  text-wrap: balance;
+  -webkit-background-clip: text;
+}
+
+.trick {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.trick h2 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.25rem, 4vw, 2rem);
+}
+
+.magic-stage {
+  position: relative;
+  display: grid;
+  width: min(100%, 18rem);
+  height: 11rem;
+  place-items: center;
+  isolation: isolate;
+}
+
+.rabbit {
+  position: absolute;
+  z-index: 0;
+  bottom: 3.6rem;
+  font-size: 3.5rem;
+  opacity: 0;
+  transform: translateY(3rem) scale(0.45);
+  transition: opacity 450ms ease, transform 650ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.magic-stage.is-revealed .rabbit {
+  opacity: 1;
+  transform: translateY(-1.15rem) scale(1);
+}
+
+.top-hat {
+  position: absolute;
+  z-index: 1;
+  bottom: 0.5rem;
+  font-size: 6rem;
+  line-height: 1;
+}
+
+.wand-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.75rem 1.25rem;
+  background: linear-gradient(100deg, #fff36b, #ff70c5);
+  color: #180b3a;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 0.3rem 1rem rgb(0 0 0 / 25%);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.wand-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.5rem 1.25rem rgb(0 0 0 / 30%);
+}
+
+.wand-button:focus-visible {
+  outline: 3px solid #70f4ff;
+  outline-offset: 4px;
+}
+
+.magic-status {
+  min-height: 1.5em;
+  margin: 0;
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rabbit,
+  .wand-button {
+    transition: none;
+  }
+}
