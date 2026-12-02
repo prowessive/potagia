@@ -1,0 +1,33 @@
+services:
+  app:
+    build: .
+    environment:
+      BIND_ADDRESS: 0.0.0.0:3000
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/postgres
+      LOG_DIR: /app/logs
+      RUST_LOG: info
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - potagia_logs:/app/logs
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: postgres
+    volumes:
+      - potagia_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  potagia_logs:
+  potagia_postgres:
